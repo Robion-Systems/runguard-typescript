@@ -1,0 +1,63 @@
+{
+  "name": "runguard-sdk",
+  "version": "1.0.0",
+  "description": "RunGuard SDK – capture runtime errors in Node, Cloudflare Workers, and the browser, and send them to RunGuard.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "check-version-sync": "node scripts/check-version-sync.cjs",
+    "pretest": "npm run check-version-sync",
+    "prebuild": "npm run check-version-sync",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "runguard",
+    "error-tracking",
+    "error-reporting",
+    "runtime-errors",
+    "production-monitoring",
+    "observability",
+    "nodejs",
+    "typescript",
+    "cloudflare-workers",
+    "browser"
+  ],
+  "author": "RunGuard",
+  "license": "MIT",
+  "homepage": "https://runguard.ai",
+  "bugs": {
+    "url": "https://github.com/Robion-Systems/runguard-typescript/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Robion-Systems/runguard-typescript.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "tsup": "^8.3.5",
+    "typescript": "^5.3.3",
+    "vitest": "^2.1.6"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
