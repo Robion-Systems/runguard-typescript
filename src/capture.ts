@@ -153,20 +153,25 @@ function collectAutoMetadata(): Record<string, string> {
     sdk_name: SDK_NAME,
     sdk_version: SDK_VERSION,
   };
+  // `navigator` is a runtime global not in our @types/node-only lib, so reach
+  // for it through globalThis.
+  const userAgent = (globalThis as { navigator?: { userAgent?: unknown } }).navigator?.userAgent;
+  // First, because Workers look like Node with `nodejs_compat` (a `process`) and
+  // like a browser without it. Cloudflare documents this fixed user agent.
+  if (userAgent === 'Cloudflare-Workers') {
+    out.sdk_runtime = 'cloudflare-workers';
+    out.sdk_platform = userAgent;
+    return out;
+  }
   if (typeof process !== 'undefined') {
     if (process.versions?.node) out.sdk_runtime = `node-${process.versions.node}`;
     if (process.platform) out.sdk_platform = process.platform;
     if (typeof process.pid === 'number') out.sdk_pid = String(process.pid);
     const host = process.env?.HOSTNAME;
     if (host) out.sdk_hostname = host;
-  } else {
-    // Browser / Workers — `navigator` is a runtime global not in our @types/node-only
-    // lib, so reach for it through globalThis.
-    const nav = (globalThis as { navigator?: { userAgent?: unknown } }).navigator;
-    if (nav) {
-      out.sdk_runtime = 'browser';
-      if (typeof nav.userAgent === 'string') out.sdk_platform = nav.userAgent.slice(0, 200);
-    }
+  } else if (typeof userAgent === 'string') {
+    out.sdk_runtime = 'browser';
+    out.sdk_platform = userAgent.slice(0, 200);
   }
   return out;
 }

@@ -106,7 +106,7 @@ Every payload includes the following keys under `metadata` (in addition to anyth
 |---|---|
 | `sdk_name` | `"runguard-sdk"` |
 | `sdk_version` | Package version |
-| `sdk_runtime` | `node-<version>` / `browser` |
+| `sdk_runtime` | `node-<version>` / `cloudflare-workers` / `browser` |
 | `sdk_platform` | `process.platform` or `navigator.userAgent` |
 | `sdk_pid` | Node process id (Node only) |
 | `sdk_hostname` | `process.env.HOSTNAME` when set — typically populated by Kubernetes (pod name), fly.io, and Render. **Not** auto-set by plain Docker, ECS, or Lambda; export `HOSTNAME` in your container if you need it there. |

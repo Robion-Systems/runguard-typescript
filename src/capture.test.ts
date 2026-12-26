@@ -201,6 +201,32 @@ describe('buildPayload — auto-collected metadata', () => {
     expect(payload.metadata?.sdk_pid).toMatch(/^\d+$/);
   });
 
+  it.each([
+    ['Cloudflare-Workers', 'cloudflare-workers'],
+    ['Mozilla/5.0 (Macintosh) Chrome/140.0', 'browser'],
+  ])('without a Node process, user agent %s is runtime %s', (userAgent, runtime) => {
+    vi.stubGlobal('process', undefined);
+    vi.stubGlobal('navigator', { userAgent });
+    try {
+      const { metadata } = buildPayload(new Error('x'), { service: 'app' });
+      expect(metadata?.sdk_runtime).toBe(runtime);
+      expect(metadata?.sdk_platform).toBe(userAgent);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('is a Worker, not Node, when nodejs_compat provides a process', () => {
+    vi.stubGlobal('navigator', { userAgent: 'Cloudflare-Workers' });
+    try {
+      const { metadata } = buildPayload(new Error('x'), { service: 'app' });
+      expect(metadata?.sdk_runtime).toBe('cloudflare-workers');
+      expect(metadata?.sdk_pid).toBeUndefined();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('user-supplied metadata overrides auto fields on conflict', () => {
     const payload = buildPayload(new Error('x'), { metadata: { sdk_version: 'spoofed', custom: 'v' } });
     expect(payload.metadata?.sdk_version).toBe('spoofed');
