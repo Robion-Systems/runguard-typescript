@@ -12,10 +12,9 @@ Zero runtime dependencies. Uses the platform's global `fetch`.
 
 ## Prerequisites
 
-1. A RunGuard account — sign up at [runguard.ai](https://runguard.ai).
-2. Install the RunGuard GitHub App on your repos:
-   [github.com/apps/runguard-app](https://github.com/apps/runguard-app).
-3. Get an API key from the RunGuard dashboard.
+1. Sign in at [runguard.ai](https://runguard.ai) with Google or GitHub.
+2. Create a project. You get a server key, which starts with `rg_`. Keep it secret.
+3. For errors in the browser, also make a browser key in the project, under **Connect your AI**. It starts with `rgb_` and only works on the addresses you list.
 
 ## Install
 
@@ -64,11 +63,17 @@ export default {
 ```ts
 import { init, capture } from 'runguard-sdk';
 
-init({ apiKey: 'rg_publishable_browser_key' });
+// The browser key. Never put the server key (rg_) in a web page:
+// everyone can read it there, and RunGuard refuses it.
+init({ apiKey: 'rgb_your_browser_key' });
 
 window.addEventListener('error', (e) => capture(e.error ?? e.message));
 window.addEventListener('unhandledrejection', (e) => capture(e.reason));
 ```
+
+## What happens next
+
+RunGuard groups the errors in your project's inbox. Your own AI, such as Claude Code or Cursor, can read them there and open a pull request with a fix. Connect it in your project under **Connect your AI**.
 
 ## Options
 
@@ -96,7 +101,11 @@ When `service` is not passed and `RUNGUARD_SERVICE` is unset, the SDK tries, in 
 4. `npm_package_name` (only set inside `npm run …` scripts)
 5. Falls back to `"app"` and logs a one-time warning to stderr.
 
-The SDK deliberately does **not** read `<cwd>/package.json` at runtime — doing so requires Node-only filesystem APIs that can't be statically imported in browser / Cloudflare Workers bundles. If none of the above env vars are present, pass `service` explicitly at init or per-call: `capture(err, { service: 'my-svc' })`.
+The SDK deliberately does **not** read `<cwd>/package.json` at runtime — doing so requires Node-only filesystem APIs that can't be statically imported in browser / Cloudflare Workers bundles. If none of the above env vars are present, set `RUNGUARD_SERVICE` or pass `service` with each call: `capture(err, { service: 'my-svc' })`.
+
+### Release
+
+Pass your version as `release` in the metadata: `capture(err, { metadata: { release: '1.4.2' } })`. RunGuard uses it to see if a fixed error came back: an older release that is still running doesn't open it again, a newer one does. Without a release, it opens again when it comes back more than a day after the fix.
 
 ### Auto-collected metadata
 
@@ -126,7 +135,7 @@ No retries — the SDK is at-most-once delivery. Pair it with a logger if you ne
 
 ### Privacy note
 
-Error stacks contain file paths from the throwing process. On developer machines this means paths like `/Users/<you>/...` are sent to RunGuard. Production stacks typically resolve to container paths (`/app/src/...`). Pass redacted stacks via `capture(err, { metadata })` if your build embeds sensitive paths.
+Error stacks contain file paths from the throwing process. On developer machines this means paths like `/Users/<you>/...` are sent to RunGuard. Production stacks typically resolve to container paths (`/app/src/...`). If a path is sensitive, change `err.stack` before you call `capture`.
 
 ## License
 
