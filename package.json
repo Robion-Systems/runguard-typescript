@@ -1,6 +1,6 @@
 {
   "name": "runguard-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "RunGuard SDK – capture runtime errors in Node, Cloudflare Workers, and the browser, and send them to RunGuard.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

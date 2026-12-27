@@ -19,7 +19,7 @@ export interface IngestPayload {
 }
 
 export const SDK_NAME = 'runguard-sdk';
-export const SDK_VERSION = '1.0.0';
+export const SDK_VERSION = '1.0.1';
 
 // Patterns that identify a stack frame as coming from inside the SDK package.
 // `runguard-sdk/dist/` covers the published-from-npm install path;
