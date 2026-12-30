@@ -1,6 +1,8 @@
 # runguard-sdk
 
-RunGuard's TypeScript / JavaScript SDK. Capture runtime errors and send them to RunGuard with one line. Runs on **Node.js**, **Cloudflare Workers**, **Bun**, **Deno**, and **browsers** — single package, single import.
+[RunGuard](https://runguard.ai/?utm_source=npm&utm_medium=package) is an error inbox for people who build with AI. Your own AI, such as Claude Code, reads the errors through MCP and opens a pull request with a fix.
+
+This package sends the errors of your TypeScript or JavaScript app to it. Runs on **Node.js**, **Cloudflare Workers**, **Bun**, **Deno**, and **browsers** with a single package.
 
 Zero runtime dependencies. Uses the platform's global `fetch`.
 
@@ -12,7 +14,7 @@ Zero runtime dependencies. Uses the platform's global `fetch`.
 
 ## Prerequisites
 
-1. Sign in at [runguard.ai](https://runguard.ai) with Google or GitHub.
+1. Sign in at [runguard.ai](https://runguard.ai/?utm_source=npm&utm_medium=package) with Google or GitHub.
 2. Create a project. You get a server key, which starts with `rg_`. Keep it secret.
 3. For errors in the browser, also make a browser key in the project, under **Connect your AI**. It starts with `rgb_` and only works on the addresses you list.
 
@@ -57,6 +59,24 @@ export default {
   },
 };
 ```
+
+### Next.js
+
+For errors on the server, make `instrumentation.ts` in the root of your project, or in `src/` if you use that. It needs Next.js 15 or newer:
+
+```ts
+import { init, capture } from 'runguard-sdk';
+
+export function register() {
+  init({ apiKey: process.env.RUNGUARD_API_KEY! });
+}
+
+export async function onRequestError(error: unknown) {
+  await capture(error);
+}
+```
+
+For errors in the browser, use the browser code below with a browser key.
 
 ### Browser
 

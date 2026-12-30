@@ -1,7 +1,7 @@
 {
   "name": "runguard-sdk",
-  "version": "1.0.1",
-  "description": "RunGuard SDK – capture runtime errors in Node, Cloudflare Workers, and the browser, and send them to RunGuard.",
+  "version": "1.0.2",
+  "description": "Error tracking for apps built with AI. Sends errors from Node.js, Next.js, Cloudflare Workers and the browser to RunGuard, where Claude Code and other AI tools read them through MCP and fix them.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -29,18 +29,24 @@
   "keywords": [
     "runguard",
     "error-tracking",
+    "error-monitoring",
     "error-reporting",
+    "exception-tracking",
+    "mcp",
+    "claude-code",
+    "ai-agents",
     "runtime-errors",
     "production-monitoring",
     "observability",
     "nodejs",
+    "nextjs",
     "typescript",
     "cloudflare-workers",
     "browser"
   ],
   "author": "Robion Systems BV <info@robion-systems.com> (https://runguard.ai)",
   "license": "MIT",
-  "homepage": "https://runguard.ai",
+  "homepage": "https://runguard.ai/?utm_source=npm&utm_medium=package",
   "bugs": {
     "url": "https://github.com/Robion-Systems/runguard-typescript/issues"
   },

@@ -19,7 +19,7 @@ export interface IngestPayload {
 }
 
 export const SDK_NAME = 'runguard-sdk';
-export const SDK_VERSION = '1.0.1';
+export const SDK_VERSION = '1.0.2';
 
 // Patterns that identify a stack frame as coming from inside the SDK package.
 // `runguard-sdk/dist/` covers the published-from-npm install path;
@@ -125,7 +125,7 @@ function detectEnv(): string {
  * which can't be statically imported in browser/Workers bundles, and any
  * runtime workaround (eval('require'), dynamic import) either breaks ESM
  * consumers or forces buildPayload to become async. Callers that need a
- * package-derived service name should pass it explicitly at init.
+ * package-derived service name should pass it to capture() or set RUNGUARD_SERVICE.
  */
 function detectService(): string {
   const env = typeof process !== 'undefined' ? process.env : undefined;
@@ -142,7 +142,7 @@ function detectService(): string {
     // eslint-disable-next-line no-console
     console.warn(
       '[runguard] service name could not be detected; defaulting to "app". ' +
-        'Pass `service` to init/capture or set RUNGUARD_SERVICE / OTEL_SERVICE_NAME.',
+        'Pass `service` to capture() or set RUNGUARD_SERVICE / OTEL_SERVICE_NAME.',
     );
   }
   return 'app';
